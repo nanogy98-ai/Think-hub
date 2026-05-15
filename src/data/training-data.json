@@ -1,0 +1,754 @@
+{
+  "modules": [
+    {
+      "id": "clear_method",
+      "title": "The CLEAR Method",
+      "description": "A structured system for solving problems without jumping to conclusions.",
+      "lessons": [
+        {
+          "id": "clarify",
+          "title": "Clarify the Problem",
+          "letter": "C",
+          "skill": "factDiscipline",
+          "summary": "Define the actual question before solving anything.",
+          "principle": "Bad reasoning often begins with a vague problem. State the exact decision, answer, or diagnosis needed before you chase explanations.",
+          "key_questions": [
+            "What are we trying to find out?",
+            "What is known?",
+            "What is unknown?",
+            "What would count as proof?"
+          ],
+          "practice_prompt": "Rewrite a vague complaint into a precise problem statement before answering."
+        },
+        {
+          "id": "list",
+          "title": "List Facts, Assumptions and Possibilities",
+          "letter": "L",
+          "skill": "assumptionControl",
+          "summary": "Separate what is proven from what is guessed.",
+          "principle": "A fact is observed. An assumption is believed. A possibility is one explanation that could fit. Keep those labels clean.",
+          "key_questions": [
+            "Which statements are facts?",
+            "Which are assumptions?",
+            "What possibilities fit the facts?",
+            "What information is missing?"
+          ],
+          "practice_prompt": "Label every statement before deciding what it means."
+        },
+        {
+          "id": "eliminate",
+          "title": "Eliminate What Cannot Fit",
+          "letter": "E",
+          "skill": "elimination",
+          "summary": "Remove explanations that contradict evidence.",
+          "principle": "Do not fall in love with a theory. Test it against every known fact and remove it when it cannot explain the evidence.",
+          "key_questions": [
+            "Which option contradicts a fact?",
+            "Which option explains the fewest facts?",
+            "Which option requires extra assumptions?",
+            "Which option should be tested first?"
+          ],
+          "practice_prompt": "Cross out two weak explanations before choosing an answer."
+        },
+        {
+          "id": "arrange",
+          "title": "Arrange Links and Groups",
+          "letter": "A",
+          "skill": "patternGrouping",
+          "summary": "Group facts by time, cause, person, location or shared feature.",
+          "principle": "Many problems become simpler when you find the group that is affected, the group that is not affected, and the shared link between them.",
+          "key_questions": [
+            "What facts belong together?",
+            "What is the shared link?",
+            "Which group is affected?",
+            "Which group is unaffected?"
+          ],
+          "practice_prompt": "Group the evidence before interpreting the story."
+        },
+        {
+          "id": "reverse",
+          "title": "Reverse Engineer and Test",
+          "letter": "R",
+          "skill": "testSelection",
+          "summary": "Work backwards from the outcome and choose the cleanest test.",
+          "principle": "If a theory is true, other things should also be true. Choose the test that checks those predictions and rules out the most options.",
+          "key_questions": [
+            "If this theory is true, what else should be true?",
+            "What evidence would support it?",
+            "What evidence would weaken it?",
+            "What test rules out the most options?"
+          ],
+          "practice_prompt": "Ask what evidence should exist if your explanation is true."
+        }
+      ]
+    }
+  ],
+  "mockTests": [
+    {
+      "id": "mock_1",
+      "title": "Facts, Assumptions and Unknowns",
+      "purpose": "Tests whether the user can slow down and identify what is actually known.",
+      "instructions": "Read each scenario. Select the best answer. Focus only on what the evidence proves.",
+      "questions": [
+        {
+          "id": "mt1_q1",
+          "scenario": "A man arrives late to work three times in one week. His manager says, \"He clearly does not care about the job.\" You know he normally arrives early, his train route had delays twice this week, and he looked tired on the third day.",
+          "question": "What is the manager doing wrong?",
+          "options": [
+            { "id": "A", "text": "Correctly identifying laziness", "feedback": "This treats a character judgement as proven when the evidence has not ruled out other causes." },
+            { "id": "B", "text": "Treating an assumption as a fact", "feedback": "Correct. The lateness is a fact. Not caring is an assumption." },
+            { "id": "C", "text": "Ignoring that trains are always late", "feedback": "This adds another broad assumption. The evidence only says the train route had delays twice this week." },
+            { "id": "D", "text": "Proving the employee should be dismissed", "feedback": "This jumps from limited evidence to a severe decision." }
+          ],
+          "correctOptionId": "B",
+          "reasoning": "The lateness is a fact. Not caring is an assumption. The available evidence gives possible alternative explanations.",
+          "habit": "Separate the observed behaviour from the explanation you attach to it.",
+          "skills": ["factDiscipline", "assumptionControl"]
+        },
+        {
+          "id": "mt1_q2",
+          "scenario": "A website's traffic dropped on Monday. The owner says, \"Google has penalised us.\" You know the tracking code was changed on Sunday, paid ads were paused on Monday, and rankings have not yet been checked.",
+          "question": "What should be done first?",
+          "options": [
+            { "id": "A", "text": "Assume a Google penalty", "feedback": "This chooses one explanation before checking measurement, paid traffic and rankings." },
+            { "id": "B", "text": "Delete old content", "feedback": "This is a drastic action before the cause is known." },
+            { "id": "C", "text": "Check tracking, rankings and channel-level traffic", "feedback": "Correct. This separates measurement issues, source changes and organic search changes." },
+            { "id": "D", "text": "Rebuild the website", "feedback": "This skips basic diagnosis and would be expensive." }
+          ],
+          "correctOptionId": "C",
+          "reasoning": "Several possible causes exist. The first step is to separate measurement issues, traffic source changes and organic ranking changes.",
+          "habit": "Check the categories of possible causes before fixing anything.",
+          "skills": ["factDiscipline", "testSelection"]
+        },
+        {
+          "id": "mt1_q3",
+          "scenario": "A customer says their delivery never arrived. The courier tracking says \"delivered\". The driver photo shows a blue door. The customer's door is red.",
+          "question": "Which fact matters most?",
+          "options": [
+            { "id": "A", "text": "The courier says delivered", "feedback": "This matters, but the delivery photo gives a stronger physical mismatch." },
+            { "id": "B", "text": "The customer is probably lying", "feedback": "This is an emotional assumption, not a fact." },
+            { "id": "C", "text": "The delivery photo does not match the customer's door", "feedback": "Correct. This is direct evidence that the parcel may have gone elsewhere." },
+            { "id": "D", "text": "The parcel was expensive", "feedback": "The price may affect urgency, but it does not identify what happened." }
+          ],
+          "correctOptionId": "C",
+          "reasoning": "The mismatch between the delivery photo and the known door colour is direct evidence that the parcel may have gone elsewhere.",
+          "habit": "Give more weight to concrete contradictions than to labels in a system.",
+          "skills": ["factDiscipline", "patternGrouping"]
+        },
+        {
+          "id": "mt1_q4",
+          "scenario": "A laptop is running slowly. The user says, \"It must have a virus.\" You know the laptop has 96 browser tabs open, only 4 GB RAM, and a nearly full hard drive.",
+          "question": "Which is the strongest conclusion?",
+          "options": [
+            { "id": "A", "text": "It definitely has a virus", "feedback": "A virus is possible, but the evidence does not prove it." },
+            { "id": "B", "text": "It is slow because of likely resource pressure", "feedback": "Correct. The known facts point towards memory and storage pressure." },
+            { "id": "C", "text": "It needs to be thrown away", "feedback": "This is an extreme conclusion before simple tests." },
+            { "id": "D", "text": "The internet provider is responsible", "feedback": "The evidence is about local device resources, not connectivity." }
+          ],
+          "correctOptionId": "B",
+          "reasoning": "The known facts point towards resource pressure. A virus is possible, but not proven.",
+          "habit": "Prefer the explanation that fits the known constraints before inventing hidden causes.",
+          "skills": ["factDiscipline", "elimination"]
+        },
+        {
+          "id": "mt1_q5",
+          "scenario": "A colleague did not reply to an email. You know they were in meetings all day, the email was sent at 4:55 pm, and no deadline was stated.",
+          "question": "What is the weakest conclusion?",
+          "options": [
+            { "id": "A", "text": "They may not have seen it yet", "feedback": "This is plausible because they were in meetings and the email arrived late." },
+            { "id": "B", "text": "They may reply tomorrow", "feedback": "This is plausible because no deadline was stated." },
+            { "id": "C", "text": "They are deliberately ignoring you", "feedback": "Correct. This is emotionally loaded and not supported by the evidence." },
+            { "id": "D", "text": "The email may not have seemed urgent", "feedback": "This is plausible because no deadline was stated." }
+          ],
+          "correctOptionId": "C",
+          "reasoning": "Deliberate ignoring is the most emotionally loaded and least evidenced conclusion.",
+          "habit": "Treat intention claims as assumptions until you have evidence for intention.",
+          "skills": ["assumptionControl"]
+        },
+        {
+          "id": "mt1_q6",
+          "scenario": "A car will not start. The dashboard lights come on. The engine clicks once. The headlights are dim.",
+          "question": "What is the most reasonable first hypothesis?",
+          "options": [
+            { "id": "A", "text": "Weak battery", "feedback": "Correct. Clicking and dim headlights strongly point to insufficient battery power." },
+            { "id": "B", "text": "Empty fuel tank", "feedback": "Fuel might stop a car starting, but it does not explain dim headlights." },
+            { "id": "C", "text": "Broken windscreen washer pump", "feedback": "This does not explain the starting problem." },
+            { "id": "D", "text": "Flat tyre", "feedback": "A flat tyre would not cause clicking and dim headlights." }
+          ],
+          "correctOptionId": "A",
+          "reasoning": "Clicking and dim headlights strongly suggest insufficient battery power.",
+          "habit": "Choose the hypothesis that explains all of the important signs.",
+          "skills": ["factDiscipline", "elimination"]
+        }
+      ],
+      "scoreBands": [
+        { "min": 0, "max": 2, "label": "Likely jumping to conclusions" },
+        { "min": 3, "max": 4, "label": "Understands some evidence but needs structure" },
+        { "min": 5, "max": 6, "label": "Strong fact versus assumption discipline" }
+      ]
+    },
+    {
+      "id": "mock_2",
+      "title": "Process of Elimination",
+      "purpose": "Tests whether the user can rule out options using evidence.",
+      "instructions": "Use the constraints in each scenario to remove options that cannot fit.",
+      "questions": [
+        {
+          "id": "mt2_q1",
+          "scenario": "Three employees had access to a storage room: Anna, Ben and Claire. The missing item disappeared between 2:00 and 2:15. Anna was on a video call from 1:55 to 2:20. Ben entered the room at 2:10. Claire left the building at 1:45 and returned at 2:30.",
+          "question": "Who cannot have taken the item during that window?",
+          "options": [
+            { "id": "A", "text": "Anna only", "feedback": "Anna is eliminated, but Claire is also outside the building for the whole window." },
+            { "id": "B", "text": "Claire only", "feedback": "Claire is eliminated, but Anna is also on a video call for the full window." },
+            { "id": "C", "text": "Anna and Claire", "feedback": "Correct. Both are excluded by timing evidence." },
+            { "id": "D", "text": "Ben and Claire", "feedback": "Ben entered the room during the possible window, so he cannot be eliminated." }
+          ],
+          "correctOptionId": "C",
+          "reasoning": "Anna was on a video call during the full window. Claire was out of the building. Ben was in the room during the possible time.",
+          "habit": "Use the time window as a hard constraint before considering motive.",
+          "skills": ["elimination", "patternGrouping"]
+        },
+        {
+          "id": "mt2_q2",
+          "scenario": "A Wi-Fi issue affects only one phone. The laptop, TV and tablet are connected normally. Restarting the router changed nothing.",
+          "question": "Which cause is least likely?",
+          "options": [
+            { "id": "A", "text": "The phone has a Wi-Fi setting issue", "feedback": "This remains plausible because only one phone is affected." },
+            { "id": "B", "text": "The phone is too far from the router", "feedback": "This could still be tested, especially if the phone is in a different location." },
+            { "id": "C", "text": "The router has completely failed", "feedback": "Correct. A complete router failure would affect all devices." },
+            { "id": "D", "text": "The phone has a saved password issue", "feedback": "This remains plausible because only one phone is affected." }
+          ],
+          "correctOptionId": "C",
+          "reasoning": "A complete router failure would likely affect all devices, not only one phone.",
+          "habit": "Ask whether the proposed cause should affect one thing or the whole group.",
+          "skills": ["elimination", "patternGrouping"]
+        },
+        {
+          "id": "mt2_q3",
+          "scenario": "A shop's card machine stops working. Cash payments still work. The internet is also down. The card machine needs internet to process payments.",
+          "question": "Which explanation best fits?",
+          "options": [
+            { "id": "A", "text": "The card machine may be fine, but the internet outage is blocking payments", "feedback": "Correct. The dependency explains the card payment failure." },
+            { "id": "B", "text": "The till drawer is broken", "feedback": "Cash payments still work, so this does not fit the evidence." },
+            { "id": "C", "text": "Customers have no money", "feedback": "This does not explain the card machine behaviour." },
+            { "id": "D", "text": "The shop should change its logo", "feedback": "This is irrelevant to the payment dependency." }
+          ],
+          "correctOptionId": "A",
+          "reasoning": "The card machine depends on internet access. The internet outage explains the failed card payments.",
+          "habit": "Look for dependencies: if one system relies on another, test the upstream system.",
+          "skills": ["elimination", "testSelection"]
+        },
+        {
+          "id": "mt2_q4",
+          "scenario": "A person receives a password reset email they did not request. Their account still has 2FA enabled, no login alerts, and no password change confirmation.",
+          "question": "Which conclusion is most disciplined?",
+          "options": [
+            { "id": "A", "text": "The account is definitely hacked", "feedback": "The reset request does not prove account access." },
+            { "id": "B", "text": "Someone may have entered the email address into the reset form", "feedback": "Correct. This fits the evidence without overstating it." },
+            { "id": "C", "text": "The phone is infected", "feedback": "There is no evidence about the phone." },
+            { "id": "D", "text": "The bank account is compromised", "feedback": "This jumps to a different system without evidence." }
+          ],
+          "correctOptionId": "B",
+          "reasoning": "A password reset request alone does not prove account access. It proves someone or something triggered the reset process.",
+          "habit": "State only what the event proves, then list what it does not prove.",
+          "skills": ["assumptionControl", "elimination"]
+        },
+        {
+          "id": "mt2_q5",
+          "scenario": "A restaurant gets three bad reviews in one night. All three mention cold food. All three orders went out with the same delivery driver. Other dine-in customers were happy.",
+          "question": "What should be investigated first?",
+          "options": [
+            { "id": "A", "text": "The chef's entire career", "feedback": "This overgeneralises from a linked delivery pattern." },
+            { "id": "B", "text": "The delivery process for that driver's orders", "feedback": "Correct. The complaints share the same delivery path." },
+            { "id": "C", "text": "The restaurant name", "feedback": "The name does not explain cold delivered food." },
+            { "id": "D", "text": "The table layout", "feedback": "Dine-in customers were happy, so this is not the first group to inspect." }
+          ],
+          "correctOptionId": "B",
+          "reasoning": "The shared link is the delivery driver and cold food, while dine-in customers were happy.",
+          "habit": "Find the shared link among affected cases and compare it with unaffected cases.",
+          "skills": ["patternGrouping", "testSelection"]
+        },
+        {
+          "id": "mt2_q6",
+          "scenario": "A smoke alarm beeps once every minute. There is no smoke, no smell of burning, and the alarm is several years old.",
+          "question": "What is the best first explanation to test?",
+          "options": [
+            { "id": "A", "text": "Low battery", "feedback": "Correct. Intermittent beeping often means a battery or device warning." },
+            { "id": "B", "text": "House fire", "feedback": "There are no supporting signs of fire in the scenario." },
+            { "id": "C", "text": "Broken fridge", "feedback": "This is unrelated to the smoke alarm evidence." },
+            { "id": "D", "text": "Internet outage", "feedback": "This is unrelated to the smoke alarm evidence." }
+          ],
+          "correctOptionId": "A",
+          "reasoning": "Intermittent beeping with no signs of smoke commonly indicates a battery or device warning.",
+          "habit": "Test the common low-risk explanation before escalating to dramatic ones.",
+          "skills": ["elimination", "testSelection"]
+        }
+      ],
+      "scoreBands": [
+        { "min": 0, "max": 2, "label": "Struggles to eliminate using constraints" },
+        { "min": 3, "max": 4, "label": "Can eliminate obvious options but misses shared links" },
+        { "min": 5, "max": 6, "label": "Strong elimination ability" }
+      ]
+    },
+    {
+      "id": "mock_3",
+      "title": "Reverse Engineering",
+      "purpose": "Tests whether the user can reason backwards from an outcome.",
+      "instructions": "Work backwards from the result and ask what would have to be true.",
+      "questions": [
+        {
+          "id": "mt3_q1",
+          "scenario": "A client says: \"Our leads have dropped because people no longer want our service.\" You know website visits are stable, enquiry form submissions dropped, and the contact form was changed last week.",
+          "question": "What should you check first?",
+          "options": [
+            { "id": "A", "text": "Whether the new form is broken or harder to complete", "feedback": "Correct. Traffic stayed stable while form submissions dropped after a form change." },
+            { "id": "B", "text": "Whether society has rejected the service", "feedback": "This is too broad and does not fit the stable traffic fact." },
+            { "id": "C", "text": "Whether the business should close", "feedback": "This is an extreme reaction before checking the changed conversion step." },
+            { "id": "D", "text": "Whether the logo colour is wrong", "feedback": "The evidence points to the contact form, not the logo." }
+          ],
+          "correctOptionId": "A",
+          "reasoning": "If traffic is stable but form submissions dropped after a form change, reverse engineer the conversion path first.",
+          "habit": "Start at the point in the chain where the metric changed.",
+          "skills": ["testSelection", "patternGrouping"]
+        },
+        {
+          "id": "mt3_q2",
+          "scenario": "A parcel is marked delivered at 13:04. The customer was home all day. The delivery image shows a hallway with black tiles. The customer's building has beige carpet.",
+          "question": "If the customer is telling the truth, what must likely be true?",
+          "options": [
+            { "id": "A", "text": "The parcel was delivered somewhere else", "feedback": "Correct. The physical evidence does not match the customer's building." },
+            { "id": "B", "text": "The customer changed their flooring at 13:05", "feedback": "This requires an absurd extra assumption." },
+            { "id": "C", "text": "The courier photo is irrelevant", "feedback": "The photo is directly relevant because it records the delivery location." },
+            { "id": "D", "text": "The parcel never existed", "feedback": "The delivery scan and photo suggest a parcel existed, but likely went elsewhere." }
+          ],
+          "correctOptionId": "A",
+          "reasoning": "The physical evidence does not match the customer's building.",
+          "habit": "When two facts clash, ask which explanation needs the fewest extra assumptions.",
+          "skills": ["factDiscipline", "elimination"]
+        },
+        {
+          "id": "mt3_q3",
+          "scenario": "A company says its sales fell because competitors cut prices. However, the sales drop only happened on mobile. Desktop sales stayed stable. Mobile checkout errors increased at the same time.",
+          "question": "What does reverse engineering suggest?",
+          "options": [
+            { "id": "A", "text": "Competitor pricing only affects mobile users", "feedback": "This is possible only with extra assumptions and does not explain checkout errors." },
+            { "id": "B", "text": "The mobile checkout is a likely cause", "feedback": "Correct. The drop and errors are both isolated to mobile." },
+            { "id": "C", "text": "Desktop customers are richer", "feedback": "This adds a demographic assumption not present in the evidence." },
+            { "id": "D", "text": "The company should stop selling online", "feedback": "This is an overreaction before fixing the likely failure point." }
+          ],
+          "correctOptionId": "B",
+          "reasoning": "A competitor price issue would probably affect both desktop and mobile. The mobile-only drop links to mobile checkout errors.",
+          "habit": "Compare affected and unaffected groups to test whether a theory predicts the pattern.",
+          "skills": ["patternGrouping", "testSelection"]
+        },
+        {
+          "id": "mt3_q4",
+          "scenario": "A man says his neighbour scratched his car because they argued yesterday. The car was parked outside all night. CCTV shows three people walking past, but the neighbour was seen entering a shop two miles away at the time the scratch appeared.",
+          "question": "What should happen to the neighbour theory?",
+          "options": [
+            { "id": "A", "text": "It becomes stronger because they argued", "feedback": "Motive alone does not overcome timing evidence." },
+            { "id": "B", "text": "It should be eliminated or heavily downgraded", "feedback": "Correct. Timing evidence weakens the theory." },
+            { "id": "C", "text": "It proves the neighbour hired someone", "feedback": "This adds a new theory without evidence." },
+            { "id": "D", "text": "It proves CCTV is useless", "feedback": "The CCTV and shop sighting are relevant timing evidence." }
+          ],
+          "correctOptionId": "B",
+          "reasoning": "Motive alone is not enough. The timing evidence weakens the neighbour theory.",
+          "habit": "Do not let motive override opportunity and timing constraints.",
+          "skills": ["assumptionControl", "elimination"]
+        },
+        {
+          "id": "mt3_q5",
+          "scenario": "A kettle stops working. The plug fuse is replaced and the kettle works again.",
+          "question": "What can you conclude?",
+          "options": [
+            { "id": "A", "text": "The kettle was definitely never faulty", "feedback": "This overstates what the test proves." },
+            { "id": "B", "text": "The blown fuse was at least part of the problem", "feedback": "Correct. The successful test proves the fuse was relevant." },
+            { "id": "C", "text": "The kitchen wiring is destroyed", "feedback": "The scenario gives no evidence for this." },
+            { "id": "D", "text": "The kettle should be replaced immediately", "feedback": "The kettle working again makes replacement a weak first conclusion." }
+          ],
+          "correctOptionId": "B",
+          "reasoning": "The successful test proves the fuse was relevant. It does not prove there are no other future faults.",
+          "habit": "State the exact conclusion a test supports, not a bigger one.",
+          "skills": ["factDiscipline", "testSelection"]
+        },
+        {
+          "id": "mt3_q6",
+          "scenario": "A student fails an exam after saying they revised for 20 hours. Their revision consisted mostly of rereading notes. Practice questions were not attempted. The exam was question based.",
+          "question": "What is the strongest reasoning?",
+          "options": [
+            { "id": "A", "text": "They are unintelligent", "feedback": "This is a personal judgement that ignores the method mismatch." },
+            { "id": "B", "text": "The revision method did not match the test format", "feedback": "Correct. The preparation did not practise the tested skill." },
+            { "id": "C", "text": "The exam was impossible", "feedback": "There is no evidence that the exam was impossible." },
+            { "id": "D", "text": "Studying never works", "feedback": "This overgeneralises from one mismatched study method." }
+          ],
+          "correctOptionId": "B",
+          "reasoning": "Reverse engineering from the exam format shows that performance depended on applied practice, not just rereading.",
+          "habit": "Match preparation to the performance conditions you are testing.",
+          "skills": ["patternGrouping", "testSelection"]
+        }
+      ],
+      "scoreBands": [
+        { "min": 0, "max": 2, "label": "Weak backwards reasoning" },
+        { "min": 3, "max": 4, "label": "Some reverse engineering ability" },
+        { "min": 5, "max": 6, "label": "Strong ability to work backwards from outcomes" }
+      ]
+    },
+    {
+      "id": "mock_4",
+      "title": "Links, Groups and Patterns",
+      "purpose": "Tests whether the user can group information and spot the link that matters.",
+      "instructions": "Find the shared feature, affected group or pattern before choosing.",
+      "questions": [
+        {
+          "id": "mt4_q1",
+          "scenario": "Four customers complain about food poisoning. They ordered different meals but all had the same dessert. Other customers who skipped dessert did not complain.",
+          "question": "What is the strongest link?",
+          "options": [
+            { "id": "A", "text": "The dessert", "feedback": "Correct. It is the shared factor among affected customers." },
+            { "id": "B", "text": "The tablecloths", "feedback": "There is no evidence linking tablecloths to the affected group." },
+            { "id": "C", "text": "The menu font", "feedback": "This is irrelevant to the illness pattern." },
+            { "id": "D", "text": "The waiter's accent", "feedback": "This is irrelevant and not evidence-led." }
+          ],
+          "correctOptionId": "A",
+          "reasoning": "The dessert is the shared factor among affected customers.",
+          "habit": "Find what the affected cases share that unaffected cases do not.",
+          "skills": ["patternGrouping"]
+        },
+        {
+          "id": "mt4_q2",
+          "scenario": "A website's rankings dropped only for blog posts, not product pages. The blog template was changed last month. Product templates were unchanged.",
+          "question": "What group should be investigated first?",
+          "options": [
+            { "id": "A", "text": "Blog template pages", "feedback": "Correct. The affected pages share a template change." },
+            { "id": "B", "text": "Every page equally", "feedback": "The problem is not affecting every page equally." },
+            { "id": "C", "text": "Product pages", "feedback": "Product pages are the unaffected comparison group." },
+            { "id": "D", "text": "The company's office location", "feedback": "This is unrelated to the ranking pattern." }
+          ],
+          "correctOptionId": "A",
+          "reasoning": "The affected group shares a template change.",
+          "habit": "Start with the group where the change and the symptom overlap.",
+          "skills": ["patternGrouping", "testSelection"]
+        },
+        {
+          "id": "mt4_q3",
+          "scenario": "Three flats in the same building have no hot water. Other buildings nearby are unaffected. All three flats use the same communal boiler.",
+          "question": "What is the likely shared cause?",
+          "options": [
+            { "id": "A", "text": "Communal boiler issue", "feedback": "Correct. The affected flats share the boiler." },
+            { "id": "B", "text": "National water shortage", "feedback": "That would likely affect more than one building." },
+            { "id": "C", "text": "Each tenant broke their own shower", "feedback": "This requires three separate causes when one shared cause fits better." },
+            { "id": "D", "text": "Mobile phone signal", "feedback": "This is unrelated to hot water." }
+          ],
+          "correctOptionId": "A",
+          "reasoning": "The shared infrastructure is the communal boiler.",
+          "habit": "Prefer a shared cause when multiple affected cases share infrastructure.",
+          "skills": ["patternGrouping", "elimination"]
+        },
+        {
+          "id": "mt4_q4",
+          "scenario": "A team's reports contain more errors on Fridays. The errors are mostly in reports completed after 4 pm. The same employees make fewer errors earlier in the week.",
+          "question": "What is the best pattern?",
+          "options": [
+            { "id": "A", "text": "Friday late-day fatigue or rushed work", "feedback": "Correct. The error pattern clusters by time." },
+            { "id": "B", "text": "The employees cannot do the job", "feedback": "This ignores that the same employees do better earlier in the week." },
+            { "id": "C", "text": "The software is broken only on Fridays", "feedback": "There is no evidence of a software-specific pattern." },
+            { "id": "D", "text": "Reports are impossible to complete", "feedback": "The reports are completed with fewer errors at other times." }
+          ],
+          "correctOptionId": "A",
+          "reasoning": "The pattern clusters around time and likely fatigue or deadline pressure.",
+          "habit": "Group by time before blaming ability.",
+          "skills": ["patternGrouping", "assumptionControl"]
+        },
+        {
+          "id": "mt4_q5",
+          "scenario": "A group chat becomes hostile whenever one particular topic is discussed. The same people get along when discussing other topics.",
+          "question": "What is the most useful grouping?",
+          "options": [
+            { "id": "A", "text": "Topic-based conflict", "feedback": "Correct. The hostility is linked to the topic." },
+            { "id": "B", "text": "Everyone hates each other", "feedback": "This ignores that the same people get along on other topics." },
+            { "id": "C", "text": "The app is broken", "feedback": "The pattern is content-specific, not app-wide." },
+            { "id": "D", "text": "The weather caused it", "feedback": "There is no evidence for this cause." }
+          ],
+          "correctOptionId": "A",
+          "reasoning": "The hostility is linked to a topic, not all communication.",
+          "habit": "Separate person-wide patterns from situation-specific patterns.",
+          "skills": ["patternGrouping", "assumptionControl"]
+        },
+        {
+          "id": "mt4_q6",
+          "scenario": "A car makes a noise only when braking, not when accelerating, idling, or turning.",
+          "question": "Which system should be grouped as most relevant?",
+          "options": [
+            { "id": "A", "text": "Braking system", "feedback": "Correct. The noise appears only under braking." },
+            { "id": "B", "text": "Fuel system", "feedback": "The noise is not linked to acceleration or engine load." },
+            { "id": "C", "text": "Radio system", "feedback": "The evidence is mechanical and linked to braking." },
+            { "id": "D", "text": "Windscreen wipers", "feedback": "The evidence is not linked to wiper use." }
+          ],
+          "correctOptionId": "A",
+          "reasoning": "The noise appears only under braking, so the braking system is the relevant group.",
+          "habit": "Group symptoms by the condition that triggers them.",
+          "skills": ["patternGrouping", "elimination"]
+        }
+      ],
+      "scoreBands": [
+        { "min": 0, "max": 2, "label": "Weak pattern grouping" },
+        { "min": 3, "max": 4, "label": "Can spot obvious links but may overgeneralise" },
+        { "min": 5, "max": 6, "label": "Strong grouping and pattern detection" }
+      ]
+    },
+    {
+      "id": "mock_5",
+      "title": "Full Problem Solving Simulation",
+      "purpose": "Tests the complete CLEAR method.",
+      "instructions": "Use the whole CLEAR method: clarify, label, eliminate, group, reverse engineer and test.",
+      "scenario": "A small online business sells premium home fitness equipment. For six months, sales were stable at around 80 orders per week. Over the last two weeks, sales fell to 42 orders per week. The owner says: \"The market must be dead. People are not buying fitness equipment anymore.\" Website traffic is down 5 percent overall. Organic traffic is stable. Paid traffic is down 40 percent because the ad budget was reduced. Add-to-cart rate is unchanged. Checkout completion rate dropped sharply on mobile. Desktop checkout completion is stable. A new mobile payment widget was installed 15 days ago. Customer service received six complaints saying Apple Pay failed. Competitors are still advertising heavily. Product prices have not changed.",
+      "questions": [
+        {
+          "id": "mt5_q1",
+          "question": "What is the actual problem to solve?",
+          "options": [
+            { "id": "A", "text": "Why society no longer wants fitness equipment", "feedback": "This repeats the owner's assumption rather than the problem." },
+            { "id": "B", "text": "Why sales fell over the last two weeks", "feedback": "Correct. This states the real question without assuming the cause." },
+            { "id": "C", "text": "Why the owner feels worried", "feedback": "The worry is understandable, but it is not the diagnosis." },
+            { "id": "D", "text": "Why competitors exist", "feedback": "Competitors are context, not the actual problem." }
+          ],
+          "correctOptionId": "B",
+          "reasoning": "The real question is the cause of the sales drop.",
+          "habit": "Clarify the problem before accepting someone's explanation of it.",
+          "skills": ["factDiscipline"]
+        },
+        {
+          "id": "mt5_q2",
+          "question": "Which statement is an assumption?",
+          "options": [
+            { "id": "A", "text": "Sales fell to 42 orders per week", "feedback": "This is a reported fact in the scenario." },
+            { "id": "B", "text": "Paid traffic is down 40 percent", "feedback": "This is a reported fact in the scenario." },
+            { "id": "C", "text": "The market must be dead", "feedback": "Correct. This is the owner's interpretation, not a proven fact." },
+            { "id": "D", "text": "A mobile payment widget was installed 15 days ago", "feedback": "This is a reported fact in the scenario." }
+          ],
+          "correctOptionId": "C",
+          "reasoning": "The market being dead is the owner's interpretation, not a proven fact.",
+          "habit": "Label interpretations as assumptions even when they sound confident.",
+          "skills": ["assumptionControl"]
+        },
+        {
+          "id": "mt5_q3",
+          "question": "Which explanation should be downgraded?",
+          "options": [
+            { "id": "A", "text": "Paid traffic reduction contributed to fewer sales", "feedback": "This remains plausible because paid traffic dropped sharply." },
+            { "id": "B", "text": "Mobile checkout problems contributed to fewer sales", "feedback": "This remains plausible because mobile checkout completion dropped." },
+            { "id": "C", "text": "The entire market has collapsed", "feedback": "Correct. The evidence points to traffic mix and mobile checkout, not market collapse." },
+            { "id": "D", "text": "Apple Pay failure may be hurting mobile conversions", "feedback": "This remains plausible because customers reported Apple Pay failures." }
+          ],
+          "correctOptionId": "C",
+          "reasoning": "The evidence points to paid traffic and mobile checkout issues. A full market collapse is not supported.",
+          "habit": "Downgrade explanations that require broad claims when specific causes fit the data.",
+          "skills": ["elimination", "assumptionControl"]
+        },
+        {
+          "id": "mt5_q4",
+          "question": "Which facts form the strongest group?",
+          "options": [
+            { "id": "A", "text": "Mobile checkout drop, new mobile payment widget, Apple Pay complaints", "feedback": "Correct. These facts cluster around a mobile payment issue." },
+            { "id": "B", "text": "Organic traffic stable, product prices unchanged, owner feels worried", "feedback": "These do not form the strongest causal cluster." },
+            { "id": "C", "text": "Competitors exist, products are premium, traffic down 5 percent", "feedback": "These facts are broad and weaker than the mobile payment cluster." },
+            { "id": "D", "text": "Add-to-cart unchanged, desktop stable, competitors advertise", "feedback": "These are useful context, but they do not isolate the strongest failure point." }
+          ],
+          "correctOptionId": "A",
+          "reasoning": "These facts cluster around a specific mobile payment issue.",
+          "habit": "Group facts by shared mechanism, not by how dramatic they feel.",
+          "skills": ["patternGrouping"]
+        },
+        {
+          "id": "mt5_q5",
+          "question": "What is the best first test?",
+          "options": [
+            { "id": "A", "text": "Remove every product from the site", "feedback": "This is destructive and does not test the strongest theory." },
+            { "id": "B", "text": "Test mobile checkout and Apple Pay on real devices", "feedback": "Correct. This directly tests the strongest evidence cluster." },
+            { "id": "C", "text": "Fire the marketing team", "feedback": "This blames people before testing the system." },
+            { "id": "D", "text": "Cut prices by 50 percent", "feedback": "This assumes price is the issue despite unchanged add-to-cart and stable desktop checkout." }
+          ],
+          "correctOptionId": "B",
+          "reasoning": "The most direct test targets the strongest evidence cluster.",
+          "habit": "Choose the test that checks the most specific, high-signal theory first.",
+          "skills": ["testSelection", "patternGrouping"]
+        },
+        {
+          "id": "mt5_q6",
+          "question": "What is the best conclusion?",
+          "options": [
+            { "id": "A", "text": "The market is dead", "feedback": "This is not supported by the evidence." },
+            { "id": "B", "text": "The drop is likely caused by a combination of reduced paid traffic and mobile checkout failure", "feedback": "Correct. This explains both reduced acquisition and conversion failure." },
+            { "id": "C", "text": "Customers hate the brand", "feedback": "There is no evidence for this broad emotional claim." },
+            { "id": "D", "text": "Organic SEO has failed", "feedback": "Organic traffic is stable, so this should be downgraded." }
+          ],
+          "correctOptionId": "B",
+          "reasoning": "The evidence supports two likely contributors: paid traffic reduction and mobile checkout failure.",
+          "habit": "Allow multi-cause conclusions when the evidence supports more than one driver.",
+          "skills": ["elimination", "testSelection"]
+        },
+        {
+          "id": "mt5_q7",
+          "question": "Which action plan is most logical?",
+          "options": [
+            { "id": "A", "text": "Test and fix mobile payment, restore or review paid traffic budget, monitor sales recovery", "feedback": "Correct. This addresses both likely causes and measures recovery." },
+            { "id": "B", "text": "Rebrand immediately", "feedback": "The evidence does not point to brand as the first issue." },
+            { "id": "C", "text": "Delete the mobile website", "feedback": "This is destructive and avoids fixing the checkout issue." },
+            { "id": "D", "text": "Ignore the issue", "feedback": "The sales drop is real and should be diagnosed." }
+          ],
+          "correctOptionId": "A",
+          "reasoning": "This plan addresses both likely causes and includes measurement.",
+          "habit": "Turn diagnosis into a sequenced plan with a recovery metric.",
+          "skills": ["testSelection", "elimination"]
+        },
+        {
+          "id": "mt5_q8",
+          "question": "Which evidence would most strongly support the mobile payment theory?",
+          "options": [
+            { "id": "A", "text": "Mobile checkout error logs show Apple Pay failures after the widget change", "feedback": "Correct. This directly links timing, platform and error type." },
+            { "id": "B", "text": "The owner dislikes the new logo", "feedback": "This is opinion and not linked to checkout behaviour." },
+            { "id": "C", "text": "One customer says delivery was slow", "feedback": "Delivery speed does not explain checkout completion failure." },
+            { "id": "D", "text": "A competitor posted on Instagram", "feedback": "This is weak compared with direct error logs." }
+          ],
+          "correctOptionId": "A",
+          "reasoning": "Error logs after the change would directly support the payment failure theory.",
+          "habit": "Look for evidence that directly predicts the theory's mechanism.",
+          "skills": ["factDiscipline", "testSelection"]
+        }
+      ],
+      "scoreBands": [
+        { "min": 0, "max": 2, "label": "Reactive, emotionally led reasoning" },
+        { "min": 3, "max": 5, "label": "Some structure, but weak synthesis" },
+        { "min": 6, "max": 7, "label": "Strong commercial problem solving" },
+        { "min": 8, "max": 8, "label": "Excellent systematic reasoning" }
+      ]
+    }
+  ],
+  "exerciseBank": [
+    {
+      "id": "bank_001",
+      "difficulty": "beginner",
+      "category": "fact_assumption",
+      "title": "Late Reply",
+      "scenario": "You text a friend at 10 pm. They do not reply by midnight. They usually reply quickly, but you know they had an early shift the next morning.",
+      "question": "Which statement is an assumption?",
+      "options": [
+        { "id": "A", "text": "They did not reply by midnight.", "feedback": "This is directly observed." },
+        { "id": "B", "text": "They had an early shift the next morning.", "feedback": "This is given as known information." },
+        { "id": "C", "text": "They are annoyed with you.", "feedback": "Correct. Being annoyed is possible, but not proven." },
+        { "id": "D", "text": "They usually reply quickly.", "feedback": "This is given as known context." }
+      ],
+      "correctOptionId": "C",
+      "reasoning": "Being annoyed is not proven. It is one possible explanation, but the early shift gives another plausible reason.",
+      "habit": "Do not turn silence into a motive without evidence.",
+      "skills": ["assumptionControl"]
+    },
+    {
+      "id": "bank_002",
+      "difficulty": "beginner",
+      "category": "elimination",
+      "title": "The Dead Remote",
+      "scenario": "A TV remote stops working. The TV works using the buttons on the side. The remote has not had new batteries for a year.",
+      "question": "What should be tested first?",
+      "options": [
+        { "id": "A", "text": "Replace the TV", "feedback": "The TV itself still works." },
+        { "id": "B", "text": "Replace or test the remote batteries", "feedback": "Correct. The remote or batteries are the logical first test." },
+        { "id": "C", "text": "Change internet provider", "feedback": "Internet is not part of the evidence." },
+        { "id": "D", "text": "Reset the house electrics", "feedback": "The TV works, so this is not the first test." }
+      ],
+      "correctOptionId": "B",
+      "reasoning": "The TV itself works, so the remote or batteries are the logical first test.",
+      "habit": "Test the smallest isolated component before replacing the larger system.",
+      "skills": ["elimination", "testSelection"]
+    },
+    {
+      "id": "bank_003",
+      "difficulty": "intermediate",
+      "category": "reverse_engineering",
+      "title": "Newsletter Drop",
+      "scenario": "A newsletter usually gets 40 percent opens. This week it got 8 percent. The subject line was similar to previous weeks, but the email was sent from a new domain.",
+      "question": "What should be checked first?",
+      "options": [
+        { "id": "A", "text": "Deliverability and spam placement for the new domain", "feedback": "Correct. The sending domain is the major changed variable." },
+        { "id": "B", "text": "Whether people stopped reading forever", "feedback": "This overgeneralises from one week." },
+        { "id": "C", "text": "Whether the company needs a new office", "feedback": "This is unrelated." },
+        { "id": "D", "text": "Whether the logo is too small", "feedback": "The evidence points to sender/domain deliverability." }
+      ],
+      "correctOptionId": "A",
+      "reasoning": "The major change was the sending domain, so deliverability is the strongest first test.",
+      "habit": "When a metric changes sharply, inspect the changed part of the chain.",
+      "skills": ["testSelection", "patternGrouping"]
+    },
+    {
+      "id": "bank_004",
+      "difficulty": "intermediate",
+      "category": "grouping",
+      "title": "The Broken Reports",
+      "scenario": "Three reports have missing figures. They were created by different people, but all used the same export file from the finance system.",
+      "question": "What is the shared link?",
+      "options": [
+        { "id": "A", "text": "The export file", "feedback": "Correct. It is the common factor." },
+        { "id": "B", "text": "The employees' personalities", "feedback": "Different people are affected, so this is a weak first explanation." },
+        { "id": "C", "text": "The office lighting", "feedback": "This is not linked to the missing figures." },
+        { "id": "D", "text": "The report titles", "feedback": "The titles are not identified as a shared data source." }
+      ],
+      "correctOptionId": "A",
+      "reasoning": "The common factor is the export file. Start there before blaming individuals.",
+      "habit": "When different people produce the same error, inspect the shared input.",
+      "skills": ["patternGrouping"]
+    },
+    {
+      "id": "bank_005",
+      "difficulty": "advanced",
+      "category": "full_reasoning",
+      "title": "The Bad Hire Decision",
+      "scenario": "A company hires a salesperson who performs badly for two months. The manager says the person is useless. You discover they received no product training, inherited the weakest territory, and had half the leads of the other salespeople.",
+      "question": "What is the most disciplined conclusion?",
+      "options": [
+        { "id": "A", "text": "They are definitely useless", "feedback": "This blames the person while ignoring unequal conditions." },
+        { "id": "B", "text": "Performance is poor, but the conditions make individual ability hard to judge fairly", "feedback": "Correct. Poor output under unequal conditions is not a clean test of ability." },
+        { "id": "C", "text": "Sales is impossible", "feedback": "This overgeneralises from one person and one context." },
+        { "id": "D", "text": "The manager is always wrong", "feedback": "This flips into another unsupported absolute." }
+      ],
+      "correctOptionId": "B",
+      "reasoning": "The outcome is poor, but the test conditions were unequal. Good reasoning separates performance from context.",
+      "habit": "Before judging ability, check whether the test conditions were fair.",
+      "skills": ["assumptionControl", "factDiscipline", "elimination"]
+    }
+  ],
+  "sortingDrills": [
+    {
+      "id": "sort_001",
+      "title": "Phone That Will Not Charge",
+      "scenario": "A phone will not charge using the cable beside the bed. The same wall socket powers a lamp. The phone charged yesterday. The cable looks slightly bent near the connector.",
+      "statements": [
+        { "id": "s1", "text": "The same wall socket powers a lamp.", "label": "fact", "why": "This is stated evidence." },
+        { "id": "s2", "text": "The phone battery is dead, so the phone needs replacing.", "label": "assumedTrue", "why": "This treats an unproven cause as true and jumps to a conclusion." },
+        { "id": "s3", "text": "The cable may be damaged.", "label": "testablePossibility", "why": "The word may keeps this open as something to test." },
+        { "id": "s4", "text": "The colour of the bedside table matters.", "label": "irrelevant", "why": "This does not help explain the charging issue." }
+      ]
+    },
+    {
+      "id": "sort_002",
+      "title": "Website Traffic Drop",
+      "scenario": "Traffic dropped on Monday. The tracking code changed on Sunday. Paid ads were paused on Monday. Organic rankings have not yet been checked.",
+      "statements": [
+        { "id": "s1", "text": "Traffic dropped on Monday.", "label": "fact", "why": "This is stated evidence." },
+        { "id": "s2", "text": "Google has definitely penalised the website.", "label": "assumedTrue", "why": "Definitely upgrades an untested explanation into a conclusion." },
+        { "id": "s3", "text": "The tracking change may have affected measurement.", "label": "testablePossibility", "why": "This could fit the timing and should be tested." },
+        { "id": "s4", "text": "The owner's favourite colour is green.", "label": "irrelevant", "why": "This does not help diagnose the traffic drop." }
+      ]
+    },
+    {
+      "id": "sort_003",
+      "title": "Cold Food Reviews",
+      "scenario": "Three delivery customers complain that food arrived cold. All three orders went out with the same driver. Dine-in customers were happy.",
+      "statements": [
+        { "id": "s1", "text": "All three cold orders used the same driver.", "label": "fact", "why": "This is stated evidence and a shared link." },
+        { "id": "s2", "text": "The chef has stopped caring, so the kitchen is the problem.", "label": "assumedTrue", "why": "The statement treats an unproven motive as true and uses it to blame the kitchen." },
+        { "id": "s3", "text": "The delivery route may be causing heat loss.", "label": "testablePossibility", "why": "May keeps it as a possible explanation to test against delivery timing and handling." },
+        { "id": "s4", "text": "The menu font should be changed.", "label": "irrelevant", "why": "This does not explain cold delivered food." }
+      ]
+    }
+  ]
+}
